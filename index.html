@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Formatos Publicitarios — CSAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Brand palette — gama #008c9f */
+  --tv-base:     #008c9f;
+  --tv-dark:     #006b79;
+  --tv-light:    #e0f4f7;
+  --tv-mid:      #b3e4eb;
+  --tv-text:     #004f5a;
+
+  --radio-base:  #00a88a;   /* teal-green */
+  --radio-dark:  #007d67;
+  --radio-light: #dff5f0;
+  --radio-mid:   #a8e6d8;
+  --radio-text:  #004d3e;
+
+  --dix-base:    #0077a8;   /* deep teal-blue */
+  --dix-dark:    #005880;
+  --dix-light:   #dceef7;
+  --dix-mid:     #a8d4e8;
+  --dix-text:    #003d57;
+
+  --ink:         #0f1e21;
+  --ink-2:       #2e4a4f;
+  --ink-3:       #5a7a80;
+  --ink-4:       #8fa8ac;
+  --surface:     #f5fafb;
+  --surface-2:   #eaf4f6;
+  --border:      #cde5e9;
+  --border-light:#e2f0f3;
+  --white:       #ffffff;
+  --warn-bg:     #fff8e6;
+  --warn-text:   #7a5500;
+  --warn-border: #f0c040;
+  --propio-bg:   #fff3e0;
+  --propio-text: #8c5500;
+  --manual-bg:   #e8f8fb;
+
+  --active-base: var(--tv-base);
+  --active-dark: var(--tv-dark);
+  --active-light:var(--tv-light);
+  --active-mid:  var(--tv-mid);
+  --active-text: var(--tv-text);
+
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,140,159,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,140,159,.10),0 2px 6px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:400;line-height:1.55;color:var(--ink);background:var(--surface);min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--active-base);padding:0 2rem;display:flex;align-items:center;gap:1rem;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.15);transition:background .3s}
+.topbar-logo{font-family:'DM Serif Display',serif;font-size:18px;color:white;white-space:nowrap}
+.topbar-logo span{opacity:.65;font-size:13px;margin-left:8px;font-family:'DM Sans',sans-serif;font-weight:300}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.topbar-btn{padding:6px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:'DM Sans',sans-serif}
+.topbar-btn-ghost{background:rgba(255,255,255,.15);color:white}
+.topbar-btn-ghost:hover{background:rgba(255,255,255,.28)}
+.topbar-btn-solid{background:white;color:var(--active-dark)}
+.topbar-btn-solid:hover{opacity:.9}
+.save-status{font-size:11px;color:rgba(255,255,255,.8)}
+
+/* MEDIO SELECTOR */
+.medio-bar{display:flex;gap:0;background:var(--ink);padding:0 2rem}
+.medio-btn{padding:0 24px;height:42px;border:none;background:transparent;color:rgba(255,255,255,.5);font-size:13px;font-weight:400;cursor:pointer;font-family:'DM Sans',sans-serif;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;position:relative}
+.medio-btn:hover{color:rgba(255,255,255,.85)}
+.medio-btn.active{color:white;font-weight:500}
+.medio-btn.active.tv   {border-bottom-color:var(--tv-base)}
+.medio-btn.active.radio{border-bottom-color:var(--radio-base)}
+.medio-btn.active.dix  {border-bottom-color:var(--dix-base)}
+.medio-badge{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.medio-badge.tv   {background:var(--tv-base)}
+.medio-badge.radio{background:var(--radio-base)}
+.medio-badge.dix  {background:var(--dix-base)}
+
+/* PAGE */
+.page{max-width:1280px;margin:0 auto;padding:1.75rem 2rem 4rem}
+.medio-panel{display:none}.medio-panel.active{display:block}
+
+/* ANCHOR CARD */
+.anchor-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm);display:flex;flex-wrap:wrap;gap:0;align-items:center}
+.anchor-divider{width:1px;background:var(--border-light);height:44px;margin:0 1.5rem;flex-shrink:0}
+.anchor-group{display:flex;flex-direction:column;gap:3px;flex-shrink:0}
+.anchor-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:500}
+.anchor-input{width:120px;font-size:22px;font-weight:300;font-family:'DM Serif Display',serif;color:var(--active-dark);border:none;border-bottom:2px solid var(--active-base);background:transparent;padding:2px 0;outline:none;text-align:right;-moz-appearance:textfield;transition:border-color .3s,color .3s}
+.anchor-input::-webkit-outer-spin-button,.anchor-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.anchor-euro{font-size:16px;color:var(--ink-3);margin-left:4px}
+.anchor-factor-val{font-family:'DM Serif Display',serif;font-size:20px;color:var(--active-base);transition:color .3s}
+.anchor-ref{font-size:11px;color:var(--ink-4)}
+.anchor-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-recalc{padding:9px 20px;background:var(--active-base);color:white;border:none;border-radius:var(--radius-md);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.btn-recalc:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-recalc:active{transform:translateY(0)}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem;font-size:11.5px;color:var(--ink-3)}
+.leg{display:flex;align-items:center;gap:6px}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* TABS */
+.tabs-wrap{border-bottom:1px solid var(--border);margin-bottom:1.5rem;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tab{padding:10px 18px;font-size:13px;font-weight:400;color:var(--ink-3);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all .15s}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--active-dark);font-weight:500;border-bottom-color:var(--active-base)}
+.panel{display:none;animation:fadeIn .18s ease}.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.toggle-ref-btn{padding:5px 12px;font-size:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:white;color:var(--ink-3);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.toggle-ref-btn.on{background:var(--active-light);color:var(--active-dark);border-color:var(--active-mid)}
+
+/* TABLE */
+.table-wrap{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:white;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--surface-2);padding:8px 12px;text-align:left;font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:7px 12px;border-bottom:1px solid var(--border-light);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--surface)}
+.sec-header-row td{background:var(--surface-2);font-weight:500;font-size:11.5px;color:var(--ink-2);padding:6px 12px;border-bottom:1px solid var(--border);border-top:1px solid var(--border);letter-spacing:.01em}
+.anchor-row td{background:var(--active-light)}
+.prio-row td{background:var(--warn-bg)}
+.ref-hidden .ref-col{display:none}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10.5px;font-weight:500;white-space:nowrap}
+.badge-ratio{background:var(--surface-2);color:var(--ink-3);border:1px solid var(--border-light)}
+.badge-tipo{background:var(--surface-2);color:var(--ink-2)}
+.badge-propio{background:var(--propio-bg);color:var(--propio-text)}
+.badge-prio{background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);font-size:10px}
+.badge-anchor{background:var(--active-light);color:var(--active-dark);border:1px solid var(--active-mid)}
+
+/* INPUTS */
+.cell-input{width:92px;text-align:right;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 7px;font-size:12.5px;font-family:'DM Sans',sans-serif;color:var(--ink);background:white;transition:all .12s;-moz-appearance:textfield}
+.cell-input::-webkit-outer-spin-button,.cell-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.cell-input:focus{outline:none;border-color:var(--active-base);box-shadow:0 0 0 3px rgba(0,140,159,.1)}
+.cell-input.is-manual{border-color:var(--active-base);background:var(--manual-bg)}
+.cell-input.is-propio{background:var(--propio-bg);border-color:var(--warn-border)}
+.cell-input-txt{width:108px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 7px;font-size:12.5px;font-family:'DM Sans',sans-serif;color:var(--ink);background:white}
+.cell-input-txt:focus{outline:none;border-color:var(--active-base)}
+.nota-cell{font-size:11px;color:var(--ink-4);max-width:220px}
+
+/* NOTA BOX */
+.nota-box{margin-top:1rem;padding:.7rem 1rem;background:var(--active-light);border-left:3px solid var(--active-base);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:11.5px;color:var(--ink-2);line-height:1.6;transition:background .3s,border-color .3s}
+
+/* METRICS */
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric-card{background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:.9rem 1.1rem;box-shadow:var(--shadow-sm)}
+.metric-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:4px}
+.metric-val{font-size:22px;font-weight:300;font-family:'DM Serif Display',serif;color:var(--ink)}
+.metric-card.accent{border-color:var(--active-mid);background:var(--active-light)}
+.metric-card.accent .metric-val{color:var(--active-dark)}
+.resumo-empty{padding:2rem;text-align:center;color:var(--ink-4);font-size:13px}
+
+/* PAQUETES radio */
+.paquete-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1rem;box-shadow:var(--shadow-sm)}
+.paquete-name{font-family:'DM Serif Display',serif;font-size:15px;color:var(--active-dark);margin-bottom:.5rem;display:flex;align-items:center;gap:10px}
+.paquete-table{width:100%;font-size:12px;margin-bottom:.75rem}
+.paquete-table td{padding:3px 8px;color:var(--ink-2)}
+.paquete-table tr:first-child td{font-weight:500;color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.paquete-total{display:flex;justify-content:space-between;align-items:center;padding-top:.5rem;border-top:1px solid var(--border-light);font-size:12px;color:var(--ink-3)}
+.paquete-total strong{font-size:15px;color:var(--active-dark);font-family:'DM Serif Display',serif}
+.paquete-input-row{display:flex;align-items:center;gap:8px;margin-top:.5rem}
+
+/* DIGITAL chips */
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.25rem}
+.chip{background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:.85rem 1rem;box-shadow:var(--shadow-sm)}
+.chip-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:6px}
+.chip-val{font-size:19px;font-weight:300;font-family:'DM Serif Display',serif;color:var(--active-dark)}
+.chip-sub{font-size:11px;color:var(--ink-4);margin-top:2px}
+
+@media(max-width:900px){.page{padding:1rem 1rem 3rem}.topbar,.medio-bar{padding:0 1rem}.anchor-card{flex-wrap:wrap}.anchor-divider{display:none}}
+@media(max-width:600px){.topbar-logo span{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="topbar-logo">CSAG <span id="topbar-sub">Televisión · Catálogo de formatos publicitarios 2026</span></div>
+  <div class="topbar-actions">
+    <span class="save-status" id="save-status"></span>
+    <button class="topbar-btn topbar-btn-ghost" onclick="exportCSV()">CSV</button>
+    <button class="topbar-btn topbar-btn-ghost" onclick="resetMedio()">Restablecer</button>
+    <button class="topbar-btn topbar-btn-solid" onclick="saveData()">Gardar</button>
+  </div>
+</div>
+
+<div class="medio-bar">
+  <button class="medio-btn active tv" onclick="switchMedio('tv')" id="mbtn-tv"><span class="medio-badge tv"></span>Televisión</button>
+  <button class="medio-btn radio" onclick="switchMedio('radio')" id="mbtn-radio"><span class="medio-badge radio"></span>Radio Galega</button>
+  <button class="medio-btn dix" onclick="switchMedio('dix')" id="mbtn-dix"><span class="medio-badge dix"></span>Medios Dixitais</button>
+</div>
+
+<div class="page">
+
+<!-- ═══════════════════ TV ═══════════════════ -->
+<div class="medio-panel active" id="medio-tv">
+
+  <div class="anchor-card">
+    <div class="anchor-group">
+      <div class="anchor-label">Anchor — Spot 20" TX1</div>
+      <div style="display:flex;align-items:baseline;gap:4px;margin-top:4px">
+        <input class="anchor-input" type="number" id="anchor-tv" value="4000" oninput="onAnchorChange('tv')">
+        <span class="anchor-euro">€</span>
+      </div>
+      <div class="anchor-ref">Ref. 3CAT: 8.000 €</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Factor</div>
+      <div class="anchor-factor-val" id="factor-tv">50,0%</div>
+      <div class="anchor-ref">vs 3CAT</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">TX2 derivado</div>
+      <div class="anchor-factor-val" id="tx2-derived" style="font-size:16px">—</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">PT1 derivado</div>
+      <div class="anchor-factor-val" id="pt1-derived" style="font-size:16px">—</div>
+    </div>
+    <div class="anchor-actions">
+      <button class="btn-recalc" onclick="recalcMedio('tv')">Recalcular todo ↗</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--manual-bg);border:1px solid var(--tv-base)"></div>Editado manualmente</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--surface-2);border:1px solid var(--border)"></div>Calculado por anchor</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--propio-bg);border:1px solid var(--warn-border)"></div>Formato propio CSAG</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--tv-light);border:1px solid var(--tv-mid)"></div>Anchor ⚓</div>
+  </div>
+
+  <div class="tabs-wrap" id="tabs-tv">
+    <button class="tab active" onclick="switchTab(event,'tv','spots')">Spots e bloques</button>
+    <button class="tab" onclick="switchTab(event,'tv','micro')">Microespazos e pub.</button>
+    <button class="tab" onclick="switchTab(event,'tv','patrocinios')">Patrocinios formato</button>
+    <button class="tab" onclick="switchTab(event,'tv','seccions')">Patrocinios sección</button>
+    <button class="tab" onclick="switchTab(event,'tv','continuidade')">Continuidade</button>
+    <button class="tab" onclick="switchTab(event,'tv','recargos')">Recargos</button>
+    <button class="tab" onclick="switchTab(event,'tv','resumo')">Resumo</button>
+  </div>
+
+  <div class="panel active" id="panel-tv-spots">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-tv-spots" onclick="toggleRef('tv','spots')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table id="table-tv-spots">
+      <thead><tr><th>Franxa</th><th class="ref-col">Ref. 3CAT (€)</th><th class="ref-col">Ratio vs TX1</th><th>TVG proposta (€)</th><th>Notas</th></tr></thead>
+      <tbody id="tbody-tv-spots"></tbody>
+    </table></div>
+    <div class="nota-box">Campos en azul: editados manualmente, non se sobrescriben ao recalcular. Formatos <span class="badge badge-propio">★ propio</span> non se calculan por anchor.</div>
+  </div>
+  <div class="panel" id="panel-tv-micro">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-tv-micro" onclick="toggleRef('tv','micro')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Formato</th><th>Tipo</th><th class="ref-col">Ref. 3CAT (€)</th><th class="ref-col">Ratio</th><th>TVG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-tv-micro"></tbody></table></div>
+    <div class="nota-box">Referencia orientativa baseada en Telepromocions 3CAT. Recoméndase revisión manual.</div>
+  </div>
+  <div class="panel" id="panel-tv-patrocinios">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-tv-patrocinios" onclick="toggleRef('tv','patrocinios')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Formato</th><th class="ref-col">Ref. 3CAT (€)</th><th class="ref-col">N. caretas</th><th class="ref-col">Ratio</th><th>TVG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-tv-patrocinios"></tbody></table></div>
+  </div>
+  <div class="panel" id="panel-tv-seccions">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-tv-seccions" onclick="toggleRef('tv','seccions')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Informativo</th><th>Sección</th><th class="ref-col">Ref. (€)</th><th class="ref-col">N. caretas</th><th class="ref-col">Ratio</th><th>TVG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-tv-seccions"></tbody></table></div>
+    <div class="nota-box">TX2 Deportes e O Tempo: ratio ×0,99 en 3CAT respecto ao patrocinio do programa enteiro.</div>
+  </div>
+  <div class="panel" id="panel-tv-continuidade">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-tv-continuidade" onclick="toggleRef('tv','continuidade')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Formato</th><th>Tipo</th><th class="ref-col">Ref. (€)</th><th class="ref-col">Ratio</th><th>TVG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-tv-continuidade"></tbody></table></div>
+  </div>
+  <div class="panel" id="panel-tv-recargos">
+    <div style="margin-bottom:.75rem;font-size:12.5px;color:var(--ink-3)">Recargos estruturais 3CAT 2026. Aplicables sobre tarifa base 20".</div>
+    <div class="table-wrap"><table><thead><tr><th>Concepto</th><th>3CAT</th><th>CSAG proposta</th></tr></thead><tbody id="tbody-tv-recargos"></tbody></table></div>
+  </div>
+  <div class="panel" id="panel-tv-resumo"><div id="resumo-tv"></div></div>
+</div>
+
+<!-- ═══════════════════ RADIO ═══════════════════ -->
+<div class="medio-panel" id="medio-radio">
+
+  <div class="anchor-card">
+    <div class="anchor-group">
+      <div class="anchor-label">Anchor — Cuña 20" Mañá (06-12h)</div>
+      <div style="display:flex;align-items:baseline;gap:4px;margin-top:4px">
+        <input class="anchor-input" type="number" id="anchor-radio" value="520" oninput="onAnchorChange('radio')">
+        <span class="anchor-euro">€</span>
+      </div>
+      <div class="anchor-ref">Ref. CatRàdio 06-12h: 1.040 €</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Factor</div>
+      <div class="anchor-factor-val" id="factor-radio">50,0%</div>
+      <div class="anchor-ref">vs CatRàdio</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Mediodía derivado</div>
+      <div class="anchor-factor-val" id="radio-midday" style="font-size:16px">—</div>
+      <div class="anchor-ref">12-16h</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Tarde derivado</div>
+      <div class="anchor-factor-val" id="radio-tarde" style="font-size:16px">—</div>
+      <div class="anchor-ref">16-26h</div>
+    </div>
+    <div class="anchor-actions">
+      <button class="btn-recalc" onclick="recalcMedio('radio')">Recalcular todo ↗</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--manual-bg);border:1px solid var(--radio-base)"></div>Editado manualmente</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--surface-2);border:1px solid var(--border)"></div>Calculado por anchor</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--radio-light);border:1px solid var(--radio-mid)"></div>Anchor ⚓</div>
+  </div>
+
+  <div class="tabs-wrap" id="tabs-radio">
+    <button class="tab active" onclick="switchTab(event,'radio','cunas')">Cuñas</button>
+    <button class="tab" onclick="switchTab(event,'radio','patrocinios')">Patrocinios</button>
+    <button class="tab" onclick="switchTab(event,'radio','paquetes')">Paquetes</button>
+    <button class="tab" onclick="switchTab(event,'radio','recargos')">Recargos</button>
+    <button class="tab" onclick="switchTab(event,'radio','resumo')">Resumo</button>
+  </div>
+
+  <div class="panel active" id="panel-radio-cunas">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-radio-cunas" onclick="toggleRef('radio','cunas')">Mostrar ref. CatRàdio</button></div>
+    <div class="table-wrap"><table id="table-radio-cunas">
+      <thead><tr><th>Formato</th><th>Franxa</th><th class="ref-col">Ref. CatRàdio (€)</th><th class="ref-col">Ratio vs mañá</th><th>RG proposta (€)</th><th>Notas</th></tr></thead>
+      <tbody id="tbody-radio-cunas"></tbody>
+    </table></div>
+    <div class="nota-box">Cuña convencional 20" como formato base. As franxas de Radio Galega seguen a mesma estrutura horaria de referencia que CatRàdio.</div>
+  </div>
+  <div class="panel" id="panel-radio-patrocinios">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-radio-patrocinios" onclick="toggleRef('radio','patrocinios')">Mostrar ref. CatRàdio</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Formato</th><th>Franxa</th><th class="ref-col">Ref. CatRàdio (€)</th><th class="ref-col">Ratio vs cuña</th><th>RG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-radio-patrocinios"></tbody></table></div>
+    <div class="nota-box">Ratio vs. cuña: relación estrutural entre o patrocinio e a cuña convencional na mesma franxa. Mantense estable entre franxas en CatRàdio (~×1,56 para patrocinio 5"+20").</div>
+  </div>
+  <div class="panel" id="panel-radio-paquetes">
+    <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:1rem">Paquetes de referencia de CatRàdio (25 insercións). Serve como orientación para definir paquetes propios de Radio Galega.</div>
+    <div id="paquetes-radio-container"></div>
+  </div>
+  <div class="panel" id="panel-radio-recargos">
+    <div style="margin-bottom:.75rem;font-size:12.5px;color:var(--ink-3)">Único recargo estrutural de CatRàdio para radio.</div>
+    <div class="table-wrap"><table><thead><tr><th>Concepto</th><th>CatRàdio</th><th>RG proposta</th></tr></thead><tbody id="tbody-radio-recargos"></tbody></table></div>
+  </div>
+  <div class="panel" id="panel-radio-resumo"><div id="resumo-radio"></div></div>
+</div>
+
+<!-- ═══════════════════ DIXITAL ═══════════════════ -->
+<div class="medio-panel" id="medio-dix">
+
+  <div class="anchor-card">
+    <div class="anchor-group">
+      <div class="anchor-label">Anchor — Display estándar (CPM)</div>
+      <div style="display:flex;align-items:baseline;gap:4px;margin-top:4px">
+        <input class="anchor-input" type="number" id="anchor-dix" value="25" oninput="onAnchorChange('dix')">
+        <span class="anchor-euro">€</span>
+      </div>
+      <div class="anchor-ref">Ref. 3CAT: 50 € CPM</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Factor</div>
+      <div class="anchor-factor-val" id="factor-dix">50,0%</div>
+      <div class="anchor-ref">vs 3CAT</div>
+    </div>
+    <div class="anchor-divider"></div>
+    <div class="anchor-group">
+      <div class="anchor-label">Vídeo-Linear derivado</div>
+      <div class="anchor-factor-val" id="dix-video" style="font-size:16px">—</div>
+      <div class="anchor-ref">CPM vídeo</div>
+    </div>
+    <div class="anchor-actions">
+      <button class="btn-recalc" onclick="recalcMedio('dix')">Recalcular todo ↗</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--manual-bg);border:1px solid var(--dix-base)"></div>Editado manualmente</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--surface-2);border:1px solid var(--border)"></div>Calculado por anchor</div>
+  </div>
+
+  <div class="tabs-wrap">
+    <button class="tab active" onclick="switchTab(event,'dix','formatos')">Formatos estándar</button>
+    <button class="tab" onclick="switchTab(event,'dix','especial')">Formatos especiais</button>
+    <button class="tab" onclick="switchTab(event,'dix','recargos')">Recargos</button>
+    <button class="tab" onclick="switchTab(event,'dix','resumo')">Resumo</button>
+  </div>
+
+  <div class="panel active" id="panel-dix-formatos">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-dix-formatos" onclick="toggleRef('dix','formatos')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Formato</th><th>Dispositivos</th><th class="ref-col">Ref. 3CAT CPM (€)</th><th class="ref-col">Ratio vs display</th><th>CSAG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-dix-formatos"></tbody></table></div>
+    <div class="nota-box">Prezos en CPM (custo por mil impresións). O anchor é o formato Display estándar (Robapáxinas/Billboard).</div>
+  </div>
+  <div class="panel" id="panel-dix-especial">
+    <div class="toolbar"><button class="toggle-ref-btn on" id="tref-dix-especial" onclick="toggleRef('dix','especial')">Mostrar ref. 3CAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Produto</th><th class="ref-col">Ref. 3CAT (€/capítulo)</th><th class="ref-col">Inclúe</th><th>CSAG proposta (€)</th><th>Notas</th></tr></thead><tbody id="tbody-dix-especial"></tbody></table></div>
+    <div class="nota-box">Formatos especiais da plataforma OTT (galiciatv.gal / app TVG). Pre-roll, mid-roll, comunidades e promoción incluídos segundo produto.</div>
+  </div>
+  <div class="panel" id="panel-dix-recargos">
+    <div style="margin-bottom:.75rem;font-size:12.5px;color:var(--ink-3)">Recargos operativos dixital 3CAT 2026. Aplicables sobre CPM base.</div>
+    <div class="table-wrap"><table><thead><tr><th>Concepto</th><th>3CAT</th><th>CSAG proposta</th></tr></thead><tbody id="tbody-dix-recargos"></tbody></table></div>
+  </div>
+  <div class="panel" id="panel-dix-resumo"><div id="resumo-dix"></div></div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ══════════ DATOS ══════════ */
+const ANCHORS_3CAT={tv:8000,radio:1040,dix:50};
+
+const TV_SPOTS=[
+  {fmt:'Spot convencional 20"',franxa:'Mañá (7:30-12:00)',ref:500,propio:false,nota:'Ref.: Tot es Mou matí 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'Mediodía (12:00-13:45)',ref:1500,propio:false,nota:'Ref.: Tot es Mou migdia 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'Galicia Noticias (13:45-14:15)',ref:5500,propio:false,nota:'Ref.: TN Comarques 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'TX 1 (14:15-15:15)',ref:8000,propio:false,nota:'⚓ Anchor'},
+  {fmt:'Spot convencional 20"',franxa:'Sobremesa (15:15-16:30)',ref:6000,propio:false,nota:'Ref.: Cuines / Com si fos ahir 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'Tarde (16:30-20:30)',ref:3500,propio:false,nota:'Ref.: El Paradís / La Selva 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'TX 2 (20:30-21:35)',ref:11500,propio:false,nota:'Ref.: TN Vespre 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'PT 1 (21:35-23:00)',ref:10000,propio:false,nota:'Ref.: El Foraster / Crims 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'PT 2 (23:00-00:00)',ref:7000,propio:false,nota:'Ref.: Polònia / Eufòria 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'Medianoite (00:00-01:00)',ref:3200,propio:false,nota:'Ref.: Second time nit 3CAT'},
+  {fmt:'Spot convencional 20"',franxa:'Madrugada (01:00-02:00)',ref:900,propio:false,nota:'Ref.: Més Nit 3CAT'},
+  {fmt:'Spot bloque exclusivo',franxa:'TX 1 (L-V)',ref:12500,propio:false,nota:'Ref.: Bloc Exclusiu TN Migdia L-V 3CAT'},
+  {fmt:'Spot bloque exclusivo',franxa:'TX 1 (S-D)',ref:11000,propio:false,nota:'Ref.: Bloc Exclusiu TN Migdia S-D 3CAT'},
+  {fmt:'Spot bloque exclusivo',franxa:'TX 2 (L-V)',ref:16530,propio:false,nota:'Ref.: Bloc Exclusiu TN Vespre L-V 3CAT'},
+  {fmt:'Spot bloque exclusivo',franxa:'TX 2 (S-D)',ref:13500,propio:false,nota:'Ref.: Bloc Exclusiu TN Vespre S-D 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (L)',ref:14850,propio:false,nota:'Ref.: Minibloq PT Premium Dilluns 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (M)',ref:8526,propio:false,nota:'Ref.: Minibloq PT Premium Dimarts 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (X)',ref:12320,propio:false,nota:'Ref.: Minibloq PT Premium Dimecres 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (J)',ref:13200,propio:false,nota:'Ref.: Minibloq PT Premium Dijous 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (V)',ref:14850,propio:false,nota:'Ref.: Minibloq PT Premium Divendres 3CAT'},
+  {fmt:'Paquete PT Premium ×3 (sen momento interno)',franxa:'PT 1 (S)',ref:10780,propio:false,nota:'Ref.: Minibloq Col·lapse 3CAT'},
+  {fmt:'Paquete PT Premium ×3 + momento interno',franxa:'PT 1 (L-V)',ref:null,propio:true,nota:'★ Sen ref. directa. Orientación: ~×1,3 sobre paquete sen momento'},
+  {fmt:'Paquete PT Premium ×3 + momento interno',franxa:'PT 1 (S-D)',ref:null,propio:true,nota:'★ Sen ref. directa'},
+  {fmt:'Bloque Premium 90" (4×20" ou 3×30")',franxa:'PT 1 (L-V)',ref:16530,propio:false,nota:'Ref.: Bloc Exclusiu TN Vespre L-V 3CAT'},
+  {fmt:'Bloque Premium 90" (4×20" ou 3×30")',franxa:'PT 1 (S-D)',ref:13500,propio:false,nota:'Ref.: Bloc Exclusiu TN Vespre S-D 3CAT'},
+];
+const TV_MICRO=[
+  {fmt:'Microespazos (gravados en plató)',tipo:'DT xeral',ref:4938,nota:"Ref.: Telepromocions Tot es Mou 3CAT"},
+  {fmt:'Microespazos (gravados en plató)',tipo:'DT premium',ref:9529,nota:"Ref.: Telepromocions Atrapa'm si Pots 3CAT"},
+  {fmt:'Microespazos (gravados en plató)',tipo:'PT',ref:16335,nota:"Ref.: Telepromocions Està Passant 3CAT"},
+  {fmt:'Microespazos (branded content)',tipo:'DT xeral',ref:8663,nota:'Ref.: Telepromocions La Selva 3CAT'},
+  {fmt:'Microespazos (branded content)',tipo:'DT premium',ref:15593,nota:'Ref.: Telepromocions Com si fos Ahir 3CAT'},
+  {fmt:'Microespazos (branded content)',tipo:'PT',ref:24750,nota:'Ref.: Telepromocions El Foraster/Eufòria 3CAT'},
+  {fmt:'Publirreportaxe',tipo:'DT',ref:15593,nota:'Ref.: Telepromocions Com si fos Ahir 3CAT'},
+  {fmt:'Publirreportaxe',tipo:'PT',ref:22275,nota:'Ref.: Telepromocions Polònia 3CAT'},
+  {fmt:'Momentos internos',tipo:'DT',ref:3528,nota:"Ref.: Patrocinio Atrapa'm si Pots 3CAT"},
+  {fmt:'Momentos internos',tipo:'PT',ref:5569,nota:'Ref.: Patrocinio Col·lapse 3CAT'},
+];
+const TV_PAT=[
+  {tipo:'DT',prog:'Magacín mañá',ref:1512,ncar:3,propio:false,nota:'Ref.: Tot es Mou 3CAT'},
+  {tipo:'DT',prog:'Magazine mediodía',ref:1210,ncar:2,propio:false,nota:'Ref.: APM?/Migdia CdS 3CAT'},
+  {tipo:'DT',prog:'Galicia Noticias',ref:null,ncar:1,propio:true,nota:'★ Sen ref. directa'},
+  {tipo:'DT',prog:'TX 1',ref:null,ncar:2,propio:true,nota:'★ Calcular sobre spot TX 1'},
+  {tipo:'DT',prog:'Sobremesa / Serie DT',ref:3528,ncar:2,propio:false,nota:"Ref.: Atrapa'm si Pots / Sèrie Tarda 3CAT"},
+  {tipo:'DT',prog:'Ficción / Serie tarde',ref:3234,ncar:3,propio:false,nota:'Ref.: La Selva 3CAT'},
+  {tipo:'DT/PT',prog:'Acceso TX 2',ref:5586,ncar:2,propio:false,nota:"Ref.: Està Passant 3CAT"},
+  {tipo:'PT',prog:'TX 2',ref:null,ncar:2,propio:true,nota:'★ Calcular sobre spot TX 2'},
+  {tipo:'PT',prog:'PT 1 — L/M/X/J',ref:10920,ncar:3,propio:false,nota:'Ref.: PT Premium Dilluns / Eufòria 3CAT'},
+  {tipo:'PT',prog:'PT 1 — Venres',ref:8232,ncar:2,propio:false,nota:'Ref.: PT Premium Dimecres 3CAT'},
+  {tipo:'PT',prog:'PT 1 — Sáb/Dom',ref:7644,ncar:2,propio:false,nota:'Ref.: 30 Minuts / Sense Ficció 3CAT'},
+  {tipo:'PT',prog:'PT 2 / Second prime',ref:5569,ncar:2,propio:false,nota:'Ref.: Col·lapse / PT Premium CdS 3CAT'},
+];
+const TV_SEC=[
+  {info:'Galicia Noticias / TX 1',sec:'O Tempo',ref:3828,ncar:5,prio:false,nota:'Ref.: TN Comarques El Temps 3CAT'},
+  {info:'TX 1',sec:'Deportes',ref:4886,ncar:7,prio:false,nota:'Ref.: TN Migdia Esports 3CAT'},
+  {info:'TX 1',sec:'O Tempo',ref:4886,ncar:7,prio:false,nota:'Ref.: TN Migdia El Temps 3CAT'},
+  {info:'TX 2',sec:'Deportes',ref:8103,ncar:7,prio:true,nota:'Ref.: TN Vespre Esports 3CAT'},
+  {info:'TX 2',sec:'O Tempo',ref:8103,ncar:7,prio:true,nota:'Ref.: TN Vespre El Temps 3CAT'},
+];
+const TV_CONT=[
+  {fmt:'Conta atrás informativo',tipo:'TX 1 (L-DG)',ref:4800,propio:false,nota:'Ref.: Rellotxe TN Migdia 3CatInfo'},
+  {fmt:'Conta atrás informativo',tipo:'TX 2 (L-DG)',ref:6500,propio:false,nota:'Ref.: Rellotxe TN Vespre TV3'},
+  {fmt:'Conta atrás informativo (combinado)',tipo:'TX 1 (L-V)',ref:18280,propio:false,nota:'Ref.: Exclusiu Notícies Premium TN Migdia L-V (ratio ×2,29)'},
+  {fmt:'Conta atrás informativo (combinado)',tipo:'TX 1 (S-D)',ref:16780,propio:false,nota:'Ref.: Exclusiu Notícies Premium TN Migdia S-D (ratio ×2,10)'},
+  {fmt:'Conta atrás informativo (combinado)',tipo:'TX 2 (L-V)',ref:24600,propio:false,nota:'Ref.: Exclusiu Notícies Premium TN Vespre L-V (ratio ×2,14)'},
+  {fmt:'Conta atrás informativo (combinado)',tipo:'TX 2 (S-D)',ref:20400,propio:false,nota:'Ref.: Exclusiu Notícies Premium TN Vespre S-D (ratio ×1,77)'},
+  {fmt:'Elemento continuidade "morphing"',tipo:'Xeral',ref:null,propio:true,nota:'★ Formato propio CSAG. Orientación mínima: sobreimpresión DT (~1.313 €)'},
+  {fmt:'Elemento continuidade liña progreso',tipo:'Xeral',ref:null,propio:true,nota:'★ Formato propio CSAG. Orientación mínima: sobreimpresión PT (~2.940 €)'},
+];
+const TV_REC=[
+  {c:'Spot 15"',r:'×0,9 (recargo 20%)',d:'×0,9'},
+  {c:'Spot 10"',r:'×0,7 (recargo 40%)',d:'×0,7'},
+  {c:'Spot 5"',r:'×0,4 (recargo 60%)',d:'×0,4'},
+  {c:'Espot multimarca',r:'+20%',d:'+20%'},
+  {c:'Selección programa / bloque',r:'+10%',d:'+10%'},
+  {c:'Montaxe dentro de bloque',r:'+10%',d:'+10%'},
+  {c:'Posición 1ª PT + TX',r:'×1,15',d:'×1,15'},
+  {c:'Posición 2ª PT + TX (base)',r:'×1,00',d:'×1,00'},
+  {c:'Posición 3ª PT + TX',r:'×0,50',d:'×0,50'},
+  {c:'Posición antepenúltima PT + TX',r:'×0,40',d:'×0,40'},
+  {c:'Posición penúlt./última PT+TX',r:'×0,50',d:'×0,50'},
+  {c:'Posición 1ª Day Time',r:'×0,40',d:'×0,40'},
+  {c:'Posición 2ª Day Time',r:'×0,30',d:'×0,30'},
+  {c:'Posición 3ª Day Time',r:'×0,15',d:'×0,15'},
+];
+
+// RADIO — anchor base: cuña 06-12h CatRàdio = 1040€
+const RADIO_CUNAS=[
+  {fmt:'Cuña convencional 20"',franxa:'Mañá (06-12h) L-V',ref:1040,isAnchor:true,nota:'⚓ Anchor — El matí de Catalunya Ràdio'},
+  {fmt:'Cuña convencional 20"',franxa:'Mediodía (12-16h) L-V',ref:585,isAnchor:false,nota:'Ref.: Catalunya migdia / La solució CatRàdio'},
+  {fmt:'Cuña convencional 20"',franxa:'Tarde-Noite (16-26h) L-V',ref:500,isAnchor:false,nota:'Ref.: La tarda / Tot costa / Les dones CatRàdio'},
+  {fmt:'Cuña convencional 20"',franxa:'Mañá (06-13h) S-D',ref:565,isAnchor:false,nota:'Ref.: El Suplement CatRàdio'},
+  {fmt:'Cuña convencional 20"',franxa:'Tarde-Noite (13-26h) S-D',ref:425,isAnchor:false,nota:'Ref.: Programas fin de semana CatRàdio'},
+];
+const RADIO_PAT=[
+  {fmt:'Patrocinio 5"+20"',franxa:'Mañá (06-12h) L-V',ref:1625,ratio_cuña:'×1,56',nota:'Ref.: CatRàdio 06-12h'},
+  {fmt:'Patrocinio 5"+20"',franxa:'Mediodía (12-16h) L-V',ref:915,ratio_cuña:'×1,56',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Patrocinio 5"+20"',franxa:'Tarde-Noite (16-26h) L-V',ref:780,ratio_cuña:'×1,56',nota:'Ref.: CatRàdio 16-26h'},
+  {fmt:'Patrocinio 5"+20"',franxa:'Mañá (06-13h) S-D',ref:885,ratio_cuña:'×1,56',nota:'Ref.: CatRàdio cds 06-13h'},
+  {fmt:'Patrocinio 5"+20"',franxa:'Tarde-Noite (13-26h) S-D',ref:665,ratio_cuña:'×1,56',nota:'Ref.: CatRàdio cds 13-26h'},
+  {fmt:'Patrocinio 10"',franxa:'Mañá (06-12h) L-V',ref:650,ratio_cuña:'×0,63',nota:'Ref.: CatRàdio 06-12h'},
+  {fmt:'Patrocinio 10"',franxa:'Mediodía (12-16h) L-V',ref:365,ratio_cuña:'×0,63',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Patrocinio 10"',franxa:'Tarde-Noite (16-26h) L-V',ref:315,ratio_cuña:'×0,63',nota:'Ref.: CatRàdio 16-26h'},
+  {fmt:'Patrocinio sección 5"',franxa:'Mañá (06-12h) L-V',ref:390,ratio_cuña:'×0,38',nota:'Ref.: CatRàdio 06-12h'},
+  {fmt:'Patrocinio sección 5"',franxa:'Mediodía (12-16h) L-V',ref:220,ratio_cuña:'×0,38',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Patrocinio sección 5"',franxa:'Tarde-Noite (16-26h) L-V',ref:185,ratio_cuña:'×0,38',nota:'Ref.: CatRàdio 16-26h'},
+  {fmt:'Bloque exclusivo 20"',franxa:'Mañá (06-12h) L-V',ref:1405,ratio_cuña:'×1,35',nota:'Ref.: CatRàdio 06-12h'},
+  {fmt:'Bloque exclusivo 20"',franxa:'Mediodía (12-16h) L-V',ref:790,ratio_cuña:'×1,35',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Bloque exclusivo 20"',franxa:'Tarde-Noite (16-26h) L-V',ref:675,ratio_cuña:'×1,35',nota:'Ref.: CatRàdio 16-26h'},
+  {fmt:'Audiopromo 20"',franxa:'Mañá (06-12h) L-V',ref:1455,ratio_cuña:'×1,40',nota:'Ref.: CatRàdio 06-12h. Produción e caché á parte.'},
+  {fmt:'Audiopromo 20"',franxa:'Mediodía (12-16h) L-V',ref:820,ratio_cuña:'×1,40',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Audiopromo 20"',franxa:'Tarde-Noite (16-26h) L-V',ref:700,ratio_cuña:'×1,40',nota:'Ref.: CatRàdio 16-26h'},
+  {fmt:'Voz do experto 60"',franxa:'Mañá (06-12h) L-V',ref:4370,ratio_cuña:'×4,20',nota:'Ref.: CatRàdio 06-12h. Produción e caché á parte.'},
+  {fmt:'Voz do experto 60"',franxa:'Mediodía (12-16h) L-V',ref:2455,ratio_cuña:'×4,20',nota:'Ref.: CatRàdio 12-16h'},
+  {fmt:'Voz do experto 60"',franxa:'Tarde-Noite (16-26h) L-V',ref:2100,ratio_cuña:'×4,20',nota:'Ref.: CatRàdio 16-26h'},
+];
+const RADIO_PAQUETES=[
+  {nome:'Cap de Semana',inserc:25,ref:2000,franxas:[{c:'Radio Galega',f:'16-26h L-V',n:8},{c:'Radio Galega',f:'06-13h S-D',n:8},{c:'Radio Galega',f:'13-26h S-D',n:9}]},
+  {nome:'Coral',inserc:25,ref:1600,franxas:[{c:'Radio Galega',f:'12-16h L-V',n:2},{c:'Radio Galega',f:'16-26h L-V',n:15},{c:'Radio Galega',f:'13-26h S-D',n:8}]},
+  {nome:'Dau',inserc:25,ref:2500,franxas:[{c:'Radio Galega',f:'06-12h L-V',n:4},{c:'Radio Galega',f:'12-16h L-V',n:5},{c:'Radio Galega',f:'16-26h L-V',n:11},{c:'Radio Galega',f:'06-13h S-D',n:2},{c:'Radio Galega',f:'13-26h S-D',n:3}]},
+  {nome:'Matinal',inserc:25,ref:4100,franxas:[{c:'Radio Galega',f:'06-12h L-V',n:15},{c:'Radio Galega',f:'06-13h S-D',n:10}]},
+  {nome:'Mozart (multirradio)',inserc:50,ref:3000,franxas:[{c:'Radio Galega',f:'06-12h',n:4},{c:'Radio Galega',f:'12-16h',n:4},{c:'Radio Galega',f:'16-26h',n:13},{c:'Radio Galega cds',f:'06-13h',n:3},{c:'Radio Galega cds',f:'13-26h',n:2},{c:'Radio Galega 2',f:'DT/PT',n:12},{c:'Radio Galega Clásica',f:'DT/PT',n:12}]},
+];
+const RADIO_REC=[{c:'Montaxe de cuña',r:'+10%',d:'+10%'}];
+
+// DIXITAL
+const DIX_FORM=[
+  {fmt:'Robapáxinas / Robapáxinas dobre',disp:'PC + Móbil/Tablet',ref:50,nota:'Ref.: 3CAT Estándar. Anchor base.'},
+  {fmt:'Billboard',disp:'PC + Móbil/Tablet',ref:50,nota:'Ref.: 3CAT Estándar'},
+  {fmt:'Vídeo-Linear (multidispositivo)',disp:'PC + Móbil + TV + App',ref:100,nota:'Ref.: 3CAT Estándar multidispositivo'},
+  {fmt:'Vídeo-Linear TV',disp:'Web + App Móbil + App TV + HbbTV',ref:150,nota:'Ref.: 3CAT Estándar TV'},
+  {fmt:'DisplayTV-L-Skin',disp:'Web + App TV',ref:150,nota:'Ref.: 3CAT Estándar'},
+  {fmt:'Billboard Infantil',disp:'SX3',ref:50,nota:'Ref.: 3CAT Produtos Dixitais SX3'},
+  {fmt:'Módulo patrocinado',disp:'Esportes',ref:100,nota:'Ref.: 3CAT Módulo patrocinado'},
+  {fmt:'Boletín Infantil',disp:'Newsletter',ref:300,nota:'Ref.: 3CAT Produtos Dixitais'},
+];
+const DIX_ESP=[
+  {prod:'Patrocinio',ref:2143,inclue:'Pre-roll + Mid-roll',nota:'Ref.: 3CAT Plataforma (1 capítulo)'},
+  {prod:'Patrocinio + promoción',ref:4143,inclue:'Pre-roll + Mid-roll + Promoción',nota:'Ref.: 3CAT Plataforma'},
+  {prod:'Patrocinio + comunidades',ref:2643,inclue:'Pre-roll + Mid-roll + Comunidades',nota:'Ref.: 3CAT Plataforma'},
+  {prod:'Patrocinio + promoción + comunidades',ref:4643,inclue:'Pre-roll + Mid-roll + Promoción + Comunidades',nota:'Ref.: 3CAT Plataforma. Produto completo.'},
+];
+const DIX_REC=[
+  {c:'Roba/Billboard + Vídeo',r:'+25%',d:'+25%'},
+  {c:'Vpaid',r:'+50%',d:'+50%'},
+  {c:'Blanqueo horario',r:'+30%',d:'+30%'},
+  {c:'Segmentación OC/Campaña',r:'+10%',d:'+10%'},
+  {c:'Segmentación por contido',r:'+25%',d:'+25%'},
+  {c:'Segmentación por posición de bloque',r:'+40%',d:'+40%'},
+  {c:'Segmentación IP',r:'+15%',d:'+15%'},
+  {c:'Segmentación dispositivo',r:'+15%',d:'+15%'},
+  {c:'Segmentación frecuencia',r:'+15%',d:'+15%'},
+  {c:'Segmentación temática',r:'+10%',d:'+10%'},
+  {c:'Rotación creatividades',r:'+10%',d:'+10%'},
+  {c:'Exclusividade contido',r:'+80%',d:'+80%'},
+  {c:'Cargo duración >20"',r:'+15%',d:'+15%'},
+  {c:'Cargo duración >30"',r:'+50%',d:'+50%'},
+  {c:'Cargo duración >40"',r:'+100%',d:'+100%'},
+  {c:'Cargo duración >50"',r:'+175%',d:'+175%'},
+  {c:'HbbTV GEO',r:'+25%',d:'+25%'},
+  {c:'HbbTV Canal',r:'+15%',d:'+15%'},
+  {c:'HbbTV Franxa',r:'+25%',d:'+25%'},
+  {c:'HbbTV Incremental',r:'+30%',d:'+30%'},
+];
+
+/* ══════════ STATE ══════════ */
+let state={
+  anchors:{tv:4000,radio:520,dix:25},
+  manual:{},
+  vals:{},
+  showRef:{},
+  recargos:{}
+};
+function sk(medio,sec,key){return medio+'_'+sec+'_'+key;}
+
+function loadState(){
+  try{const s=localStorage.getItem('csag_multi');if(s){const p=JSON.parse(s);Object.assign(state,p);}}catch(e){}
+}
+function saveData(){
+  try{
+    localStorage.setItem('csag_multi',JSON.stringify(state));
+    const el=document.getElementById('save-status');el.textContent='Gardado ✓';setTimeout(()=>el.textContent='',2500);
+  }catch(e){alert('Non foi posible gardar.');}
+}
+function resetMedio(){
+  const m=currentMedio;
+  if(!confirm('Restablecer todos os valores de '+m+'?'))return;
+  Object.keys(state.manual).filter(k=>k.startsWith(m+'_')).forEach(k=>delete state.manual[k]);
+  Object.keys(state.vals).filter(k=>k.startsWith(m+'_')).forEach(k=>delete state.vals[k]);
+  recalcMedio(m);
+}
+
+let currentMedio='tv';
+
+function fmt(n){if(n==null||n==='')return '—';return Number(n).toLocaleString('gl-ES',{minimumFractionDigits:0,maximumFractionDigits:0})+' €';}
+function fmtR(ref,anchor){if(!ref||!anchor)return '—';return '×'+(ref/anchor).toFixed(2).replace('.',',');}
+function getAnchor(m){return parseFloat(document.getElementById('anchor-'+m).value)||0;}
+
+function getV(m,sec,key){
+  const k=sk(m,sec,key);
+  if(state.manual[k]!=null)return state.manual[k];
+  return state.vals[k]??'';
+}
+function isM(m,sec,key){return state.manual[sk(m,sec,key)]!=null;}
+
+function onAnchorChange(m){
+  const a=getAnchor(m);
+  state.anchors[m]=a;
+  const a3=ANCHORS_3CAT[m];
+  document.getElementById('factor-'+m).textContent=a?(a/a3*100).toFixed(1).replace('.',',')+'%':'—';
+  if(m==='tv'){
+    document.getElementById('tx2-derived').textContent=a?fmt(Math.round(a*11500/a3)):'—';
+    document.getElementById('pt1-derived').textContent=a?fmt(Math.round(a*10000/a3)):'—';
+  }
+  if(m==='radio'){
+    document.getElementById('radio-midday').textContent=a?fmt(Math.round(a*585/a3)):'—';
+    document.getElementById('radio-tarde').textContent=a?fmt(Math.round(a*500/a3)):'—';
+  }
+  if(m==='dix'){
+    document.getElementById('dix-video').textContent=a?fmt(Math.round(a*100/a3*100)/100)+'€'  :'—';
+  }
+}
+
+function calcVal(ref,m){
+  const a=getAnchor(m),a3=ANCHORS_3CAT[m];
+  if(!ref||!a)return null;
+  return Math.round(a*(ref/a3));
+}
+
+function recalcMedio(m){
+  function fill(data,sec,pk){
+    data.forEach((row,i)=>{
+      const k=sk(m,sec,pk+i);
+      if(state.manual[k]!=null)return;
+      const v=calcVal(row.ref,m);
+      if(v!=null)state.vals[k]=v;
+    });
+  }
+  if(m==='tv'){fill(TV_SPOTS,'spots','s');fill(TV_MICRO,'micro','m');fill(TV_PAT,'patrocinios','p');fill(TV_SEC,'seccions','sc');fill(TV_CONT,'continuidade','c');}
+  if(m==='radio'){fill(RADIO_CUNAS,'cunas','c');fill(RADIO_PAT,'patrocinios','p');RADIO_PAQUETES.forEach((pk,i)=>{const k=sk(m,'paquetes','p'+i);if(state.manual[k]==null&&pk.ref)state.vals[k]=calcVal(pk.ref,m)||'';});}
+  if(m==='dix'){fill(DIX_FORM,'formatos','f');fill(DIX_ESP,'especial','e');}
+  renderMedio(m);
+}
+
+function manualEdit(m,sec,key,val,ref){
+  const k=sk(m,sec,key);
+  if(val===''||val==null){
+    delete state.manual[k];
+    const v=calcVal(ref,m);
+    if(v!=null)state.vals[k]=v; else delete state.vals[k];
+  }else{state.manual[k]=Number(val);}
+  renderMedio(m);
+}
+function manualEditTxt(m,sec,key,val){state.manual[sk(m,sec,key)]=val;}
+
+function inp(m,sec,key,ref,propio){
+  const v=getV(m,sec,key);
+  const man=isM(m,sec,key);
+  const npr=propio&&!ref;
+  let cls='cell-input'+(man?' is-manual':npr?' is-propio':'');
+  const ph=npr?'libre':'auto';
+  return `<input class="${cls}" type="number" min="0" value="${v!==''?Math.round(Number(v)):''}" onchange="manualEdit('${m}','${sec}','${key}',this.value,${ref||0})" placeholder="${ph}">`;
+}
+function inpTxt(m,sec,key,dflt){
+  const v=state.manual[sk(m,sec,key)]!=null?state.manual[sk(m,sec,key)]:dflt;
+  return `<input class="cell-input-txt" type="text" value="${v}" onchange="manualEditTxt('${m}','${sec}','${key}',this.value)">`;
+}
+
+function toggleRef(m,sec){
+  const rk=m+'_'+sec;
+  state.showRef[rk]=!state.showRef[rk];
+  const btn=document.getElementById('tref-'+m+'-'+sec);
+  if(btn){btn.classList.toggle('on',state.showRef[rk]);btn.textContent=state.showRef[rk]?'Mostrar ref. 3CAT':'Ocultar ref. 3CAT';}
+  const tbl=document.getElementById('table-'+m+'-'+sec);
+  if(tbl){state.showRef[rk]?tbl.classList.remove('ref-hidden'):tbl.classList.add('ref-hidden');}
+  // for panels with unnamed tables
+  document.querySelectorAll('#panel-'+m+'-'+sec+' table').forEach(t=>{
+    state.showRef[rk]?t.classList.remove('ref-hidden'):t.classList.add('ref-hidden');
+  });
+}
+
+/* ══ TV RENDER ══ */
+function renderTVspots(){
+  let last='',h='';
+  const a3=ANCHORS_3CAT.tv;
+  TV_SPOTS.forEach((row,i)=>{
+    if(row.fmt!==last){last=row.fmt;h+=`<tr class="sec-header-row"><td colspan="5">${row.fmt}${row.propio?' <span class="badge badge-propio">★ propio</span>':''}</td></tr>`;}
+    const isA=(row.ref===a3&&!row.propio);
+    h+=`<tr ${isA?'class="anchor-row"':''}>
+      <td style="padding-left:20px">${row.franxa}${isA?' <span class="badge badge-anchor">⚓</span>':''}</td>
+      <td class="ref-col">${row.ref?fmt(row.ref):'—'}</td>
+      <td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td>
+      <td>${inp('tv','spots','s'+i,row.ref,row.propio)}</td>
+      <td class="nota-cell">${row.nota}</td>
+    </tr>`;
+  });
+  document.getElementById('tbody-tv-spots').innerHTML=h;
+}
+function renderTVmicro(){
+  let last='',h='';const a3=ANCHORS_3CAT.tv;
+  TV_MICRO.forEach((row,i)=>{
+    if(row.fmt!==last){last=row.fmt;h+=`<tr class="sec-header-row"><td colspan="6">${row.fmt} <span class="badge badge-propio">★ propio</span></td></tr>`;}
+    h+=`<tr><td style="padding-left:20px;color:var(--ink-3)">${row.fmt}</td><td>${row.tipo}</td><td class="ref-col">${fmt(row.ref)}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('tv','micro','m'+i,row.ref,true)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-tv-micro').innerHTML=h;
+}
+function renderTVpat(){
+  let h='';const a3=ANCHORS_3CAT.tv;
+  TV_PAT.forEach((row,i)=>{
+    h+=`<tr><td><span class="badge badge-tipo">${row.tipo}</span></td><td>${row.prog}${row.propio?' <span class="badge badge-propio">★</span>':''}</td><td class="ref-col">${row.ref?fmt(row.ref):'—'}</td><td class="ref-col">${row.ncar}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('tv','patrocinios','p'+i,row.ref,row.propio)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-tv-patrocinios').innerHTML=h;
+}
+function renderTVsec(){
+  let h='';const a3=ANCHORS_3CAT.tv;
+  TV_SEC.forEach((row,i)=>{
+    h+=`<tr ${row.prio?'class="prio-row"':''}><td><strong>${row.info}</strong></td><td>${row.sec}${row.prio?' <span class="badge badge-prio">★</span>':''}</td><td class="ref-col">${fmt(row.ref)}</td><td class="ref-col">${row.ncar}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('tv','seccions','sc'+i,row.ref,false)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-tv-seccions').innerHTML=h;
+}
+function renderTVcont(){
+  let last='',h='';const a3=ANCHORS_3CAT.tv;
+  TV_CONT.forEach((row,i)=>{
+    if(row.fmt!==last){last=row.fmt;h+=`<tr class="sec-header-row"><td colspan="6">${row.fmt}${row.propio?' <span class="badge badge-propio">★ propio</span>':''}</td></tr>`;}
+    h+=`<tr><td style="padding-left:20px;color:var(--ink-3)">${row.fmt}</td><td>${row.tipo}</td><td class="ref-col">${row.ref?fmt(row.ref):'—'}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('tv','continuidade','c'+i,row.ref,row.propio)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-tv-continuidade').innerHTML=h;
+}
+function renderTVrec(){
+  let h='';
+  TV_REC.forEach((row,i)=>{h+=`<tr><td><strong>${row.c}</strong></td><td style="color:var(--ink-3)">${row.r}</td><td>${inpTxt('tv','recargos','r'+i,row.d)}</td></tr>`;});
+  document.getElementById('tbody-tv-recargos').innerHTML=h;
+}
+
+/* ══ RADIO RENDER ══ */
+function renderRadioCunas(){
+  let h='';const a3=ANCHORS_3CAT.radio;
+  RADIO_CUNAS.forEach((row,i)=>{
+    h+=`<tr ${row.isAnchor?'class="anchor-row"':''}><td><strong>${row.fmt}</strong></td><td>${row.franxa}${row.isAnchor?' <span class="badge badge-anchor">⚓</span>':''}</td><td class="ref-col">${fmt(row.ref)}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('radio','cunas','c'+i,row.ref,false)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-radio-cunas').innerHTML=h;
+}
+function renderRadioPat(){
+  let last='',h='';const a3=ANCHORS_3CAT.radio;
+  RADIO_PAT.forEach((row,i)=>{
+    if(row.fmt!==last){last=row.fmt;h+=`<tr class="sec-header-row"><td colspan="6">${row.fmt} <span class="badge badge-ratio">${row.ratio_cuña} vs cuña</span></td></tr>`;}
+    h+=`<tr><td style="padding-left:20px;color:var(--ink-3)">${row.fmt}</td><td>${row.franxa}</td><td class="ref-col">${fmt(row.ref)}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('radio','patrocinios','p'+i,row.ref,false)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-radio-patrocinios').innerHTML=h;
+}
+function renderRadioPaquetes(){
+  let h='';
+  RADIO_PAQUETES.forEach((pk,i)=>{
+    const v=getV('radio','paquetes','p'+i);
+    const man=isM('radio','paquetes','p'+i);
+    let rows=pk.franxas.map(f=>`<tr><td>${f.c}</td><td>${f.f}</td><td>${f.n}</td></tr>`).join('');
+    h+=`<div class="paquete-card">
+      <div class="paquete-name">${pk.nome} <span class="badge badge-ratio">${pk.inserc} insercións</span></div>
+      <table class="paquete-table"><tr><td>Canal</td><td>Franxa</td><td>Insercións</td></tr>${rows}</table>
+      <div class="paquete-total">
+        <div><span style="color:var(--ink-3);font-size:11px">Ref. CatRàdio:</span> ${fmt(pk.ref)}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;color:var(--ink-3)">RG proposta:</span>
+          <input class="cell-input${man?' is-manual':''}" type="number" min="0" value="${v!==''?Math.round(Number(v)):''}" onchange="manualEdit('radio','paquetes','p${i}',this.value,${pk.ref})" placeholder="auto" style="width:100px">
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('paquetes-radio-container').innerHTML=h;
+}
+function renderRadioRec(){
+  let h='';RADIO_REC.forEach((row,i)=>{h+=`<tr><td><strong>${row.c}</strong></td><td style="color:var(--ink-3)">${row.r}</td><td>${inpTxt('radio','recargos','r'+i,row.d)}</td></tr>`;});
+  document.getElementById('tbody-radio-recargos').innerHTML=h;
+}
+
+/* ══ DIXITAL RENDER ══ */
+function renderDixForm(){
+  let h='';const a3=ANCHORS_3CAT.dix;
+  DIX_FORM.forEach((row,i)=>{
+    const isA=(row.ref===a3);
+    h+=`<tr ${isA?'class="anchor-row"':''}><td><strong>${row.fmt}</strong>${isA?' <span class="badge badge-anchor">⚓ anchor</span>':''}</td><td style="color:var(--ink-3);font-size:11.5px">${row.disp}</td><td class="ref-col">${fmt(row.ref)}</td><td class="ref-col"><span class="badge badge-ratio">${fmtR(row.ref,a3)}</span></td><td>${inp('dix','formatos','f'+i,row.ref,false)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-dix-formatos').innerHTML=h;
+}
+function renderDixEsp(){
+  let h='';const a3=ANCHORS_3CAT.dix;
+  DIX_ESP.forEach((row,i)=>{
+    h+=`<tr><td><strong>${row.prod}</strong></td><td class="ref-col">${fmt(row.ref)}</td><td style="font-size:11.5px;color:var(--ink-3)">${row.inclue}</td><td>${inp('dix','especial','e'+i,row.ref,false)}</td><td class="nota-cell">${row.nota}</td></tr>`;
+  });
+  document.getElementById('tbody-dix-especial').innerHTML=h;
+}
+function renderDixRec(){
+  let h='';DIX_REC.forEach((row,i)=>{h+=`<tr><td><strong>${row.c}</strong></td><td style="color:var(--ink-3)">${row.r}</td><td>${inpTxt('dix','recargos','r'+i,row.d)}</td></tr>`;});
+  document.getElementById('tbody-dix-recargos').innerHTML=h;
+}
+
+/* ══ RESUMO ══ */
+function renderResumoTV(){
+  const sets=[{l:'Spots',data:TV_SPOTS,sec:'spots',pk:'s'},{l:'Microespazos',data:TV_MICRO,sec:'micro',pk:'m'},{l:'Pat. formato',data:TV_PAT,sec:'patrocinios',pk:'p'},{l:'Pat. sección',data:TV_SEC,sec:'seccions',pk:'sc'},{l:'Continuidade',data:TV_CONT,sec:'continuidade',pk:'c'}];
+  let total=0,filled=0;
+  sets.forEach(d=>{total+=d.data.length;d.data.forEach((_,i)=>{if(getV('tv',d.sec,d.pk+i)!=='')filled++;});});
+  const a=getAnchor('tv');
+  let m=`<div class="metrics-grid"><div class="metric-card accent"><div class="metric-label">Completado</div><div class="metric-val">${Math.round(filled/total*100)}%</div></div><div class="metric-card accent"><div class="metric-label">Anchor TX1</div><div class="metric-val">${fmt(a)}</div></div><div class="metric-card accent"><div class="metric-label">Factor</div><div class="metric-val">${a?(a/ANCHORS_3CAT.tv*100).toFixed(1).replace('.',',')+'%':'—'}</div></div>`;
+  sets.forEach(d=>{let f=0;d.data.forEach((_,i)=>{if(getV('tv',d.sec,d.pk+i)!=='')f++;});m+=`<div class="metric-card"><div class="metric-label">${d.l}</div><div class="metric-val">${f}/${d.data.length}</div></div>`;});
+  m+='</div>';
+  let rows='';
+  TV_SPOTS.forEach((r,i)=>{const v=getV('tv','spots','s'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Spot</td><td>${r.fmt}</td><td>${r.franxa}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${r.ref?fmt(r.ref):'—'}</td></tr>`;});
+  TV_PAT.forEach((r,i)=>{const v=getV('tv','patrocinios','p'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Patrocinio</td><td colspan="2">${r.prog}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${r.ref?fmt(r.ref):'—'}</td></tr>`;});
+  TV_SEC.forEach((r,i)=>{const v=getV('tv','seccions','sc'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Sección</td><td>${r.info}</td><td>${r.sec}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${fmt(r.ref)}</td></tr>`;});
+  document.getElementById('resumo-tv').innerHTML=m+(rows?`<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Formato</th><th>Franxa</th><th>CSAG proposta</th><th>Ref. 3CAT</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="resumo-empty">Introduce un anchor e preme "Recalcular todo".</div>');
+}
+function renderResumoRadio(){
+  let total=RADIO_CUNAS.length+RADIO_PAT.length+RADIO_PAQUETES.length,filled=0;
+  RADIO_CUNAS.forEach((_,i)=>{if(getV('radio','cunas','c'+i)!=='')filled++;});
+  RADIO_PAT.forEach((_,i)=>{if(getV('radio','patrocinios','p'+i)!=='')filled++;});
+  RADIO_PAQUETES.forEach((_,i)=>{if(getV('radio','paquetes','p'+i)!=='')filled++;});
+  const a=getAnchor('radio');
+  let m=`<div class="metrics-grid"><div class="metric-card accent"><div class="metric-label">Completado</div><div class="metric-val">${Math.round(filled/total*100)}%</div></div><div class="metric-card accent"><div class="metric-label">Anchor cuña mañá</div><div class="metric-val">${fmt(a)}</div></div><div class="metric-card accent"><div class="metric-label">Factor</div><div class="metric-val">${a?(a/ANCHORS_3CAT.radio*100).toFixed(1).replace('.',',')+'%':'—'}</div></div></div>`;
+  let rows='';
+  RADIO_CUNAS.forEach((r,i)=>{const v=getV('radio','cunas','c'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Cuña</td><td>${r.fmt}</td><td>${r.franxa}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${fmt(r.ref)}</td></tr>`;});
+  RADIO_PAQUETES.forEach((r,i)=>{const v=getV('radio','paquetes','p'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Paquete</td><td colspan="2">${r.nome}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${fmt(r.ref)}</td></tr>`;});
+  document.getElementById('resumo-radio').innerHTML=m+(rows?`<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Formato</th><th>Franxa</th><th>RG proposta</th><th>Ref. CatRàdio</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="resumo-empty">Introduce un anchor e preme "Recalcular todo".</div>');
+}
+function renderResumoDix(){
+  let total=DIX_FORM.length+DIX_ESP.length,filled=0;
+  DIX_FORM.forEach((_,i)=>{if(getV('dix','formatos','f'+i)!=='')filled++;});
+  DIX_ESP.forEach((_,i)=>{if(getV('dix','especial','e'+i)!=='')filled++;});
+  const a=getAnchor('dix');
+  let m=`<div class="metrics-grid"><div class="metric-card accent"><div class="metric-label">Completado</div><div class="metric-val">${Math.round(filled/total*100)}%</div></div><div class="metric-card accent"><div class="metric-label">Anchor display CPM</div><div class="metric-val">${fmt(a)}</div></div><div class="metric-card accent"><div class="metric-label">Factor</div><div class="metric-val">${a?(a/ANCHORS_3CAT.dix*100).toFixed(1).replace('.',',')+'%':'—'}</div></div></div>`;
+  let rows='';
+  DIX_FORM.forEach((r,i)=>{const v=getV('dix','formatos','f'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Estándar</td><td>${r.fmt}</td><td>${r.disp}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${fmt(r.ref)}</td></tr>`;});
+  DIX_ESP.forEach((r,i)=>{const v=getV('dix','especial','e'+i);if(v!=='')rows+=`<tr><td style="font-size:11px;color:var(--ink-4)">Especial OTT</td><td colspan="2">${r.prod}</td><td style="font-weight:500">${fmt(v)}</td><td style="color:var(--ink-4)">${fmt(r.ref)}</td></tr>`;});
+  document.getElementById('resumo-dix').innerHTML=m+(rows?`<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Formato</th><th>Dispositivo</th><th>CSAG proposta</th><th>Ref. 3CAT</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="resumo-empty">Introduce un anchor e preme "Recalcular todo".</div>');
+}
+
+/* ══ SWITCH ══ */
+const MEDIO_COLORS={
+  tv:{base:'#008c9f',dark:'#006b79',light:'#e0f4f7',mid:'#b3e4eb',text:'#004f5a'},
+  radio:{base:'#00a88a',dark:'#007d67',light:'#dff5f0',mid:'#a8e6d8',text:'#004d3e'},
+  dix:{base:'#0077a8',dark:'#005880',light:'#dceef7',mid:'#a8d4e8',text:'#003d57'},
+};
+const MEDIO_SUBTITLES={tv:'Televisión · Catálogo de formatos publicitarios 2026',radio:'Radio Galega · Catálogo de formatos publicitarios 2026',dix:'Medios Dixitais · Catálogo de formatos publicitarios 2026'};
+
+function switchMedio(m){
+  currentMedio=m;
+  document.querySelectorAll('.medio-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.medio-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('medio-'+m).classList.add('active');
+  document.getElementById('mbtn-'+m).classList.add('active');
+  // update CSS vars
+  const c=MEDIO_COLORS[m];
+  const root=document.documentElement;
+  root.style.setProperty('--active-base',c.base);
+  root.style.setProperty('--active-dark',c.dark);
+  root.style.setProperty('--active-light',c.light);
+  root.style.setProperty('--active-mid',c.mid);
+  root.style.setProperty('--active-text',c.text);
+  document.getElementById('topbar').style.background=c.base;
+  document.getElementById('topbar-sub').textContent=MEDIO_SUBTITLES[m];
+  // re-init anchor display
+  document.getElementById('anchor-'+m).value=state.anchors[m]||ANCHORS_3CAT[m]*0.5;
+  onAnchorChange(m);
+  // render resumo if active
+  if(document.getElementById('panel-'+m+'-resumo')?.classList.contains('active')){
+    if(m==='tv')renderResumoTV();
+    if(m==='radio')renderResumoRadio();
+    if(m==='dix')renderResumoDix();
+  }
+}
+
+function switchTab(e,m,sec){
+  document.querySelectorAll('#tabs-'+m+' .tab, #medio-'+m+' > .tabs-wrap .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#medio-'+m+' .panel').forEach(p=>p.classList.remove('active'));
+  e.target.classList.add('active');
+  const panel=document.getElementById('panel-'+m+'-'+sec);
+  if(panel)panel.classList.add('active');
+  if(sec==='resumo'){if(m==='tv')renderResumoTV();if(m==='radio')renderResumoRadio();if(m==='dix')renderResumoDix();}
+  if(sec==='paquetes')renderRadioPaquetes();
+}
+
+function renderMedio(m){
+  if(m==='tv'){renderTVspots();renderTVmicro();renderTVpat();renderTVsec();renderTVcont();renderTVrec();}
+  if(m==='radio'){renderRadioCunas();renderRadioPat();renderRadioRec();if(document.getElementById('panel-radio-paquetes')?.classList.contains('active'))renderRadioPaquetes();}
+  if(m==='dix'){renderDixForm();renderDixEsp();renderDixRec();}
+}
+
+function exportCSV(){
+  const m=currentMedio;
+  const a3=ANCHORS_3CAT[m];const a=getAnchor(m);
+  let csv=`\uFEFFMedio,${m.toUpperCase()}\nAnchor,${a}\nFactor vs referencia,${(a/a3).toFixed(4)}\n\nTipo,Formato,Franxa/tipo,CSAG proposta (€),Ref. (€)\n`;
+  if(m==='tv'){
+    TV_SPOTS.forEach((r,i)=>{const v=getV('tv','spots','s'+i);csv+=`Spot,"${r.fmt}","${r.franxa}",${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+    TV_PAT.forEach((r,i)=>{const v=getV('tv','patrocinios','p'+i);csv+=`Patrocinio,"${r.prog}",,${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+    TV_SEC.forEach((r,i)=>{const v=getV('tv','seccions','sc'+i);csv+=`Sección,"${r.info}","${r.sec}",${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+  }
+  if(m==='radio'){
+    RADIO_CUNAS.forEach((r,i)=>{const v=getV('radio','cunas','c'+i);csv+=`Cuña,"${r.fmt}","${r.franxa}",${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+    RADIO_PAT.forEach((r,i)=>{const v=getV('radio','patrocinios','p'+i);csv+=`Patrocinio,"${r.fmt}","${r.franxa}",${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+    RADIO_PAQUETES.forEach((r,i)=>{const v=getV('radio','paquetes','p'+i);csv+=`Paquete,"${r.nome}",,${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+  }
+  if(m==='dix'){
+    DIX_FORM.forEach((r,i)=>{const v=getV('dix','formatos','f'+i);csv+=`Display CPM,"${r.fmt}","${r.disp}",${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+    DIX_ESP.forEach((r,i)=>{const v=getV('dix','especial','e'+i);csv+=`Especial OTT,"${r.prod}",,${v!==''?Math.round(Number(v)):''},${r.ref||''}\n`;});
+  }
+  const link=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:`tarifas_csag_${m}.csv`});link.click();
+}
+
+/* ══ INIT ══ */
+loadState();
+['tv','radio','dix'].forEach(m=>{
+  document.getElementById('anchor-'+m).value=state.anchors[m]||ANCHORS_3CAT[m]*0.5;
+  onAnchorChange(m);
+  recalcMedio(m);
+});
+</script>
+</body>
+</html>
